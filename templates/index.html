@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FogSafe · 3D visibility forecast</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script defer src="{{ url_for('static', filename='script.js') }}"></script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="brand"><span class="mark" aria-hidden="true"><i></i></span>FogSafe</div>
+    <form id="search" role="search">
+      <input id="city" aria-label="Search an Indian city" maxlength="100" minlength="2" required placeholder="Search an Indian city" autocomplete="off">
+      <button type="submit">Search</button>
+    </form>
+    <button class="demo" id="demo">Try fog demo</button>
+  </div>
+</header>
+<main class="wrap">
+  <p id="status" role="status">Loading forecast…</p>
+  <section id="dashboard" hidden>
+    <div class="hero" id="hero">
+      <canvas id="scene" aria-hidden="true"></canvas>
+      <canvas id="valley" hidden tabindex="0" aria-label="Illustrative road. Drag or use arrow keys to look around. Home resets the camera."></canvas>
+      <div class="location">
+        <div class="tag" id="source"></div>
+        <h1 id="place"></h1>
+        <div id="region"></div>
+        <div class="distance"><span id="distance"></span> <span id="unit"></span></div>
+        <div class="caption" id="stamp"></div>
+      </div>
+      <div class="viewControls" id="viewControls" hidden>
+        <div id="hint">Drag to look around</div>
+        <div class="tools">
+          <button id="drive" aria-pressed="false">Start drive</button>
+          <button id="reset" title="Reset camera" aria-label="Reset camera">↺</button>
+          <button id="expand" title="Expand scene" aria-label="Expand scene" aria-pressed="false">⛶</button>
+        </div>
+      </div>
+      <div class="timeline">
+        <button id="now" aria-pressed="true">Now</button>
+        <div class="track">
+          <input type="range" min="0" max="23" value="0" id="hour" aria-label="Preview an hour on the road">
+          <div id="times" aria-hidden="true"></div>
+        </div>
+        <div id="sceneTime"></div>
+      </div>
+    </div>
+    <div id="mode"></div>
+    <div class="metrics">
+      <div><span>Current conditions</span><strong id="condition"></strong></div>
+      <div><span>Temperature</span><strong id="temperature"></strong></div>
+      <div><span>Humidity</span><strong id="humidity"></strong></div>
+      <div><span>Wind speed</span><strong id="wind"></strong></div>
+    </div>
+    <aside id="history" hidden>
+      <div class="top">
+        <h2 id="historyTitle"></h2>
+        <span id="dbStatus" role="status"></span>
+      </div>
+      <table id="logTable">
+        <thead><tr><th>Search time (IST)</th><th>Visibility</th><th>Temp.</th><th>Fog</th></tr></thead>
+        <tbody id="logs"></tbody>
+      </table>
+    </aside>
+    <div class="panel">
+      <div class="top">
+        <h2>24-hour forecast</h2>
+        <div class="switch" role="group" aria-label="Chart variable">
+          <button id="vis" aria-pressed="true">Visibility</button>
+          <button id="temp" aria-pressed="false">Temperature</button>
+        </div>
+      </div>
+      <div class="summary" id="range"></div>
+      <div id="plot"><canvas id="chart" role="img" aria-label="Hourly values, also available in the table below"></canvas></div>
+      <div id="reading" aria-live="polite"></div>
+
+      <details id="alerts"><summary id="alertTitle"></summary><div id="alertBody"></div></details>
+      <details><summary>All hourly readings</summary>
+        <table>
+          <thead><tr><th>Time (IST)</th><th>Visibility</th><th>Temp.</th><th>Conditions</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </details>
+    </div>
+  </section>
+  <footer>
+    <p>City searches save weather readings to DynamoDB. Demo readings stay separate.</p>
+    <p>Illustrative scene. City forecasts can differ from road conditions. Check local advisories before travelling.</p>
+    <p>Weather by <a href="https://open-meteo.com/">Open-Meteo</a> · Locations by <a href="https://www.geonames.org/">GeoNames</a></p>
+  </footer>
+</main>
+</body>
+</html>

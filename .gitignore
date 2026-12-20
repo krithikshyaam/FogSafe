@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.aws/
+*.pem
+
+# Local tooling (not part of the project)
+.github/modernize/
+.vscode/
+.claude/

@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 640" width="1160" height="640" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+    <marker id="arrO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/>
+    </marker>
+  </defs>
+
+  <rect width="1160" height="640" fill="#ffffff"/>
+  <text x="32" y="42" font-size="24" font-weight="700" fill="#0f172a">FogSafe · AWS architecture</text>
+  <text x="32" y="66" font-size="14" fill="#475569">Flask app on Amazon EC2 with an IAM instance role · search history in Amazon DynamoDB · forecasts from Open-Meteo</text>
+
+  <!-- User -->
+  <rect x="32" y="200" width="200" height="150" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="132" y="232" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">User browser</text>
+  <text x="132" y="258" text-anchor="middle" font-size="13" fill="#334155">Dashboard (HTML/CSS/JS)</text>
+  <text x="132" y="278" text-anchor="middle" font-size="13" fill="#334155">Three.js / WebGL 3D road</text>
+  <text x="132" y="298" text-anchor="middle" font-size="13" fill="#334155">2D fallback · fog demo</text>
+  <text x="132" y="330" text-anchor="middle" font-size="12" fill="#64748b">via SSH tunnel to :8000</text>
+
+  <!-- AWS Cloud -->
+  <rect x="290" y="96" width="560" height="510" rx="14" fill="#fffaf3" stroke="#ff9900" stroke-width="2"/>
+  <rect x="290" y="96" width="210" height="30" rx="14" fill="#ff9900"/>
+  <rect x="290" y="112" width="210" height="14" fill="#ff9900"/>
+  <text x="306" y="117" font-size="14" font-weight="700" fill="#ffffff">AWS Cloud · ap-south-1</text>
+
+  <!-- EC2 -->
+  <rect x="320" y="150" width="300" height="250" rx="12" fill="#ffffff" stroke="#ed7100" stroke-width="1.8"/>
+  <rect x="320" y="150" width="300" height="34" rx="12" fill="#ed7100"/>
+  <rect x="320" y="170" width="300" height="14" fill="#ed7100"/>
+  <text x="336" y="173" font-size="15" font-weight="700" fill="#ffffff">Amazon EC2 instance (Linux, IMDSv2)</text>
+  <rect x="340" y="198" width="260" height="56" rx="8" fill="#fff4e8" stroke="#f3b27a"/>
+  <text x="470" y="221" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">Gunicorn · 127.0.0.1:8000</text>
+  <text x="470" y="241" text-anchor="middle" font-size="12" fill="#475569">wsgi:app · 2 workers × 2 threads</text>
+  <rect x="340" y="266" width="260" height="118" rx="8" fill="#fff4e8" stroke="#f3b27a"/>
+  <text x="470" y="289" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">Flask application</text>
+  <text x="352" y="312" font-size="12" fill="#334155">app.py       routes: /, /weather/&lt;city&gt;, /demo/fog</text>
+  <text x="352" y="331" font-size="12" fill="#334155">weather.py   Open-Meteo client</text>
+  <text x="352" y="350" font-size="12" fill="#334155">fog_analysis.py   fog / visibility rules</text>
+  <text x="352" y="369" font-size="12" fill="#334155">aws_db.py    Boto3 DynamoDB access</text>
+
+  <!-- IAM -->
+  <rect x="320" y="440" width="300" height="140" rx="12" fill="#ffffff" stroke="#dd344c" stroke-width="1.8"/>
+  <rect x="320" y="440" width="300" height="34" rx="12" fill="#dd344c"/>
+  <rect x="320" y="460" width="300" height="14" fill="#dd344c"/>
+  <text x="336" y="463" font-size="15" font-weight="700" fill="#ffffff">AWS IAM</text>
+  <text x="336" y="498" font-size="13" font-weight="600" fill="#0f172a">Role: FogSafeEC2Role (instance profile)</text>
+  <text x="336" y="518" font-size="12" fill="#334155">Trusted service: ec2.amazonaws.com</text>
+  <text x="336" y="538" font-size="12" fill="#334155">Policy: FogSafeDynamoDBPolicy</text>
+  <text x="336" y="558" font-size="12" fill="#334155">DescribeTable · PutItem · Query (one table)</text>
+
+  <!-- DynamoDB -->
+  <rect x="660" y="150" width="170" height="250" rx="12" fill="#ffffff" stroke="#3b48cc" stroke-width="1.8"/>
+  <rect x="660" y="150" width="170" height="34" rx="12" fill="#3b48cc"/>
+  <rect x="660" y="170" width="170" height="14" fill="#3b48cc"/>
+  <text x="745" y="173" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">Amazon DynamoDB</text>
+  <text x="745" y="214" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">FogSafeWeather</text>
+  <text x="676" y="242" font-size="12" fill="#334155">PK  city (String)</text>
+  <text x="676" y="261" font-size="12" fill="#334155">SK  search_time (UTC)</text>
+  <line x1="676" y1="274" x2="814" y2="274" stroke="#cbd5e1"/>
+  <text x="676" y="294" font-size="12" fill="#475569">state, temperature,</text>
+  <text x="676" y="312" font-size="12" fill="#475569">humidity, wind_speed,</text>
+  <text x="676" y="330" font-size="12" fill="#475569">visibility, weather_code,</text>
+  <text x="676" y="348" font-size="12" fill="#475569">fog, flagged_hours,</text>
+  <text x="676" y="366" font-size="12" fill="#475569">weather_time_ist</text>
+
+  <!-- Open-Meteo -->
+  <rect x="910" y="150" width="220" height="170" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="1020" y="180" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Open-Meteo APIs</text>
+  <text x="1020" y="202" text-anchor="middle" font-size="12" fill="#64748b">(external, HTTPS)</text>
+  <text x="926" y="232" font-size="12" fill="#334155">Geocoding: city → lat/lon</text>
+  <text x="926" y="252" font-size="12" fill="#334155">(country = IN, GeoNames)</text>
+  <text x="926" y="280" font-size="12" fill="#334155">Forecast: current + 24 h</text>
+  <text x="926" y="300" font-size="12" fill="#334155">visibility, temp, weather code</text>
+
+  <!-- Arrows -->
+  <!-- browser -> gunicorn -->
+  <path d="M232,250 L338,226" stroke="#334155" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <text x="36" y="172" font-size="12" fill="#334155">1  GET /  ·  POST /weather/&lt;city&gt;</text>
+  <text x="52" y="188" font-size="12" fill="#64748b">(search form)</text>
+  <!-- gunicorn -> browser -->
+  <path d="M338,326 L234,306" stroke="#334155" stroke-width="2" fill="none" marker-end="url(#arr)" stroke-dasharray="5 4"/>
+  <text x="36" y="376" font-size="12" fill="#334155">5  JSON: forecast, fog analysis,</text>
+  <text x="52" y="392" font-size="12" fill="#334155">recent searches</text>
+
+  <!-- flask -> open-meteo -->
+  <path d="M600,224 C630,90 860,90 908,180" stroke="#16a34a" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <text x="640" y="88" font-size="12" fill="#166534">2  Geocode + forecast lookup</text>
+
+  <!-- flask -> dynamodb -->
+  <path d="M600,330 L658,330" stroke="#3b48cc" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <text x="664" y="424" font-size="12" fill="#1e3a8a">4  PutItem snapshot,</text>
+  <text x="680" y="440" font-size="12" fill="#1e3a8a">Query latest 5</text>
+
+  <!-- iam -> ec2 -->
+  <path d="M470,440 L470,402" stroke="#dd344c" stroke-width="2" fill="none" marker-end="url(#arrO)"/>
+  <text x="478" y="426" font-size="12" fill="#9f1239">3  Role credentials (IMDSv2)</text>
+
+  <!-- Legend -->
+  <rect x="880" y="360" width="250" height="246" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="896" y="388" font-size="14" font-weight="700" fill="#0f172a">Security notes</text>
+  <text x="896" y="412" font-size="12" fill="#334155">• No access keys in code or on the host;</text>
+  <text x="906" y="428" font-size="12" fill="#334155">EC2 mode refuses non-role credentials</text>
+  <text x="896" y="452" font-size="12" fill="#334155">• Least-privilege policy on one table</text>
+  <text x="896" y="476" font-size="12" fill="#334155">• Ports 5000/8000 stay private</text>
+  <text x="896" y="500" font-size="12" fill="#334155">• Only deliberate searches write data;</text>
+  <text x="906" y="516" font-size="12" fill="#334155">page loads and demo are read-only</text>
+  <text x="896" y="540" font-size="12" fill="#334155">• No user identifiers stored</text>
+  <text x="896" y="564" font-size="12" fill="#334155">• Local dev uses AWS CLI profile</text>
+  <text x="906" y="580" font-size="12" fill="#334155">"fogsafe" instead of the role</text>
+</svg>
